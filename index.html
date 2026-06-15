@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dev Kumar portfolio for C++ core development, low-latency trading systems, Linux performance, multicast market data, order books, lock-free queues, and production infrastructure."
+    />
+    <title>Dev Kumar | Core Development Portfolio</title>
+    <link rel="preload" href="assets/core-development-trading-systems-hero.png" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="cycle-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Dev Kumar home">
+        <span class="brand-mark">DK</span>
+        <span class="brand-copy">
+          <strong>Dev Kumar</strong>
+          <small>C++ Core Development</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#systems">Systems</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero-section">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Software Engineer - Core Development</p>
+          <h1>Core trading systems built close to the machine.</h1>
+          <p class="hero-lede">
+            I build modern C++ systems where Linux internals, CPU architecture, binary protocols,
+            order-book state, memory layout, and concurrency design turn raw market signals into
+            reliable production infrastructure.
+          </p>
+
+          <div class="rotator" aria-live="polite">
+            <span>Currently tuning</span>
+            <strong id="rotating-text">cache-local C++ hot paths for exchange data</strong>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#systems">
+              <span class="button-icon" aria-hidden="true">[+]</span>
+              View Engine Map
+            </a>
+            <a class="button secondary" href="https://github.com/devthedevil" target="_blank" rel="noreferrer">
+              <span class="button-icon" aria-hidden="true">{ }</span>
+              GitHub
+            </a>
+            <a class="button secondary" href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">
+              <span class="button-icon" aria-hidden="true">01</span>
+              LeetCode
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-tilt>
+          <img
+            src="assets/core-development-trading-systems-hero.png"
+            alt="Core trading systems lab with server racks, custom hardware boards, packet streams, performance dashboards, and low-latency engine stages"
+          />
+          <div class="image-scan" aria-hidden="true"></div>
+          <div class="hero-signal">
+            <span>core loop</span>
+            <strong>ingest -> parse -> book -> route -> measure</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-band" aria-label="Impact highlights">
+        <article class="metric reveal">
+          <span data-count="8">0</span><small>M+ msg/s</small>
+          <p>CME MDP 3.0 and ITCH-style feeds processed through core C++ services</p>
+        </article>
+        <article class="metric reveal">
+          <span data-count="70">0</span><small>%</small>
+          <p>hot-path latency variance reduced with cache locality and allocation discipline</p>
+        </article>
+        <article class="metric reveal">
+          <span data-count="55">0</span><small>%</small>
+          <p>latency cut through memory access, contention, copy, CPU pinning, and NUMA tuning</p>
+        </article>
+        <article class="metric reveal">
+          <span data-count="15">0</span><small>+</small>
+          <p>engineers mentored while hardening networking and production-critical systems</p>
+        </article>
+      </section>
+
+      <section id="systems" class="section systems-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Core Engine Map</p>
+          <h2>From wire format to production-safe engine behavior.</h2>
+          <p>
+            This is the systems path I keep coming back to: own the data layout, keep the hot path
+            simple, make concurrency explicit, map software to the processor, and keep enough
+            observability to understand the system under real load.
+          </p>
+        </div>
+
+        <div class="diagram-panel reveal">
+          <svg class="system-diagram" viewBox="0 0 1120 650" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">C++ core trading engine architecture</title>
+            <desc id="diagram-desc">
+              Exchange data enters a low-latency C++ engine through multicast and sockets, then moves
+              through parsing, order book state, lock-free handoff, CPU-local execution, and production guardrails.
+            </desc>
+            <defs>
+              <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2ee8ff" />
+                <stop offset="50%" stop-color="#ffb13b" />
+                <stop offset="100%" stop-color="#77ff8f" />
+              </linearGradient>
+              <filter id="soft-glow">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <rect class="diagram-bg" x="20" y="20" width="1080" height="610" rx="28" />
+
+            <g class="lane lane-wire">
+              <text x="74" y="84">Exchange Edge</text>
+              <rect x="62" y="114" width="190" height="78" rx="14" />
+              <text x="86" y="148">Multicast UDP</text>
+              <text x="86" y="174">TCP / Sockets</text>
+              <rect x="62" y="226" width="190" height="78" rx="14" />
+              <text x="86" y="260">MDP3 / ITCH</text>
+              <text x="86" y="286">Sequence Checks</text>
+            </g>
+
+            <g class="lane lane-code">
+              <text x="338" y="84">C++ Hot Path</text>
+              <rect x="318" y="114" width="204" height="78" rx="14" />
+              <text x="342" y="148">Binary Parser</text>
+              <text x="342" y="174">RAII / Move Semantics</text>
+              <rect x="318" y="226" width="204" height="78" rx="14" />
+              <text x="342" y="260">Order Book</text>
+              <text x="342" y="286">Cache-Aware Layout</text>
+              <rect x="318" y="338" width="204" height="78" rx="14" />
+              <text x="342" y="372">Event Engine</text>
+              <text x="342" y="398">OO Components</text>
+            </g>
+
+            <g class="lane lane-runtime">
+              <text x="612" y="84">Runtime Layer</text>
+              <rect x="594" y="114" width="204" height="78" rx="14" />
+              <text x="618" y="148">Lock-Free Queues</text>
+              <text x="618" y="174">Shared Memory IPC</text>
+              <rect x="594" y="226" width="204" height="78" rx="14" />
+              <text x="618" y="260">Thread Pinning</text>
+              <text x="618" y="286">NUMA Locality</text>
+              <rect x="594" y="338" width="204" height="78" rx="14" />
+              <text x="618" y="372">Zero-Copy</text>
+              <text x="618" y="398">Kernel Bypass</text>
+            </g>
+
+            <g class="lane lane-guard">
+              <text x="858" y="84">Production Guardrails</text>
+              <rect x="846" y="114" width="204" height="78" rx="14" />
+              <text x="870" y="148">perf / gprof / GDB</text>
+              <text x="870" y="174">Metrics + Tracing</text>
+              <rect x="846" y="226" width="204" height="78" rx="14" />
+              <text x="870" y="260">Unit Tests</text>
+              <text x="870" y="286">Code Reviews</text>
+              <rect x="846" y="338" width="204" height="78" rx="14" />
+              <text x="870" y="372">Release Notes</text>
+              <text x="870" y="398">Failover Readiness</text>
+            </g>
+
+            <path class="flow-line" d="M252 153 C286 153 284 153 318 153" />
+            <path class="flow-line" d="M252 265 C286 265 284 265 318 265" />
+            <path class="flow-line" d="M522 153 C558 153 556 153 594 153" />
+            <path class="flow-line" d="M522 265 C558 265 556 265 594 265" />
+            <path class="flow-line" d="M522 377 C558 377 556 377 594 377" />
+            <path class="flow-line" d="M798 153 C826 153 820 153 846 153" />
+            <path class="flow-line" d="M798 265 C826 265 820 265 846 265" />
+            <path class="flow-line" d="M798 377 C826 377 820 377 846 377" />
+
+            <circle class="pulse-dot dot-one" cx="286" cy="153" r="7" />
+            <circle class="pulse-dot dot-two" cx="558" cy="265" r="7" />
+            <circle class="pulse-dot dot-three" cx="824" cy="377" r="7" />
+
+            <g class="latency-strip">
+              <text x="76" y="502">Cycle Trace</text>
+              <path d="M74 538 L128 538 L140 522 L154 552 L172 516 L190 540 L246 540 L262 528 L282 528 L298 552 L338 552 L354 518 L386 518 L400 542 L450 542 L468 528 L520 528 L536 556 L586 556 L604 516 L666 516 L684 540 L744 540 L760 526 L820 526 L838 554 L898 554 L918 518 L984 518 L1002 540 L1040 540" />
+              <path class="baseline" d="M74 580 L1040 580" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="section craft-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Engineering Rhythm</p>
+          <h2>I like systems where clean design has to survive the profiler.</h2>
+          <p>
+            The best fixes are rarely dramatic. They are usually a better object boundary, one fewer
+            copy, a simpler data structure, a queue that cannot grow forever, or a trace that finally
+            explains why the processor is waiting.
+          </p>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-card reveal">
+            <span>01</span>
+            <h3>Own the hot path</h3>
+            <p>Modern C++17/20, RAII, move semantics, templates, smart pointers, binary parsing, cache-aware layouts, and allocation discipline.</p>
+          </article>
+          <article class="craft-card reveal">
+            <span>02</span>
+            <h3>Respect the machine</h3>
+            <p>Linux internals, CPU affinity, NUMA, cache behavior, SIMD, hardware counters, kernel-bypass networking, and low-level measurement.</p>
+          </article>
+          <article class="craft-card reveal">
+            <span>03</span>
+            <h3>Ship with evidence</h3>
+            <p>Observable services, testable components, performance benchmarks, code reviews, release notes, and production-safe failure paths.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" class="section experience-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Professional Experience</p>
+          <h2>Core C++ systems, low-latency feeds, object design, and production infrastructure.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="experience-card reveal">
+            <div class="experience-meta">
+              <span>Mar 2025 - Present</span>
+              <strong>Sprouts AI</strong>
+              <small>Software Engineer (C++ / Core Development) | Chicago, IL</small>
+            </div>
+            <ul>
+              <li>Architected and built core C++17 trading-platform components on Linux processing CME MDP 3.0 and ITCH-style multicast feeds on a client engagement with LSEG, sustaining 8M+ messages/sec at nanosecond-scale overhead through binary parsing, sequence validation, and order-book reconstruction.</li>
+              <li>Reduced hot-path latency variance ~70% via memory-layout and cache-locality tuning, minimized heap allocations, lock-free queues, CPU affinity, and zero-copy processing, applying deep performance-optimization and OS-internals knowledge.</li>
+              <li>Engineered multi-threaded, cross-platform C++ services using object-oriented design and Linux networking APIs to normalize and distribute real-time exchange data to downstream trading, analytics, and risk systems.</li>
+              <li>Collaborated with traders and quantitative researchers to design tools and infrastructure, delivering clean, observable, production-safe code with rigorous concurrency design, metrics, and testability.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-meta">
+              <span>Aug 2023 - Mar 2025</span>
+              <strong>Resilience Inc</strong>
+              <small>Software Engineer (C++ / Low-Latency Systems) | Chicago, IL</small>
+            </div>
+            <ul>
+              <li>Developed and optimized low-latency C++ feed handlers on a Hull Tactical engagement, decoding MDP3 and ITCH-style binary multicast feeds with sequence validation, packet-loss handling, and real-time order-book updates under nanosecond constraints.</li>
+              <li>Cut hot-path latency ~55% by improving memory access patterns, minimizing contention and copies, tuning multi-threaded execution, and applying cache-aware data structures, CPU pinning, and NUMA awareness.</li>
+              <li>Diagnosed performance bottlenecks across CPU, memory, and networking layers using Linux profiling tools and hardware/software co-design, mapping software behavior to underlying computer architecture.</li>
+              <li>Built multi-threaded, cross-platform, event-driven C++17 systems balancing performance with reliability and operational safety, refactoring legacy code into clean, testable, object-oriented components.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-meta">
+              <span>Apr 2018 - Aug 2023</span>
+              <strong>Tata Steel</strong>
+              <small>Software Engineer (C++ / Systems &amp; Hardware)</small>
+            </div>
+            <ul>
+              <li>Built C++ analytics systems on Linux processing CME-style multicast market data and order-entry workflows, achieving deterministic response times under sustained high-throughput load via multi-threaded scheduling and cache-aware tuning.</li>
+              <li>Programmed low-level C++ device drivers integrating hardware modules with real-time monitoring, demonstrating operating-systems knowledge and hardware/software co-design.</li>
+              <li>Applied object-oriented design and strong analytical problem-solving to refactor performance-critical services, improving throughput and maintainability of production-critical code.</li>
+              <li>Led and mentored an engineering team of 10-15+, configuring networking protocols (TCP/IP, OSPF/BGP) and hardening infrastructure to sustain high uptime.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="section projects-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Project Work</p>
+          <h2>Trading systems, OS depth, data flow, product work, and AI tooling.</h2>
+        </div>
+
+        <div class="project-controls reveal" aria-label="Project filters">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="core">Core</button>
+          <button class="filter-button" type="button" data-filter="systems">Systems</button>
+          <button class="filter-button" type="button" data-filter="ai">AI</button>
+          <button class="filter-button" type="button" data-filter="apps">Apps</button>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal featured" data-category="core">
+            <span class="project-type">Market Data</span>
+            <h3>CME MDP 3.0 Multicast Feed Handler</h3>
+            <p>Production-grade low-latency C++ feed handler parsing multicast UDP, decoding SBE, reconstructing order books, and handling gap recovery through TCP replay.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/CME-Multicast-Market-Data-Feed-Handler-C-" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="systems">
+            <span class="project-type">Linux Kernel</span>
+            <h3>Character Device Driver</h3>
+            <p>Kernel-mode Linux character device driver with synchronization primitives, operating-system internals, and deterministic I/O foundations.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/Character-Device-Driver" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="systems">
+            <span class="project-type">Operating Systems</span>
+            <h3>EXPOS - Experimental Operating System</h3>
+            <p>Operating system from scratch in C with scheduler, memory management, system calls, filesystem, and low-level runtime concepts.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/EXPOS" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="systems">
+            <span class="project-type">Hardware Design</span>
+            <h3>16-Bit RISC Processor</h3>
+            <p>Hardware lab and processor design project connecting instruction flow, digital logic, and low-level execution behavior.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/Hardware-lab" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="core">
+            <span class="project-type">Streaming Pipeline</span>
+            <h3>Real-time Stock Market Analysis Pipeline</h3>
+            <p>Real-time market analysis pipeline focused on ingestion, stream processing, data movement, monitoring, and operational throughput.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/Realtime-Stock-Market-Analysis" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="apps">
+            <span class="project-type">Trading Product</span>
+            <h3>TradeSentinel</h3>
+            <p>Full-stack trading intelligence application with deployed workflows, analytics, and market-facing user experience.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/tradesentinel" target="_blank" rel="noreferrer">Source</a>
+              <a href="https://tradesentinel.vercel.app/" target="_blank" rel="noreferrer">Demo</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <span class="project-type">LangGraph</span>
+            <h3>AskMyStore</h3>
+            <p>LangGraph orchestration project with agentic flow, retrieval behavior, tool use, and a deployed product interface.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/AskMyStore" target="_blank" rel="noreferrer">Source</a>
+              <a href="https://askmystore.vercel.app/" target="_blank" rel="noreferrer">Demo</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <span class="project-type">LangChain</span>
+            <h3>LangChain Chat with Search</h3>
+            <p>Search-augmented conversational workflow using LangChain patterns, retrieval, and tool-backed generation.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/LangChain-Chat-with-Search" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <span class="project-type">Agent Orchestration</span>
+            <h3>AgentFlow</h3>
+            <p>LangChain and OpenAI Agent SDK orchestration work exploring routing, tool use, and controlled task execution.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/openAI-Agent-SDK" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <span class="project-type">Tool Protocol</span>
+            <h3>MCP</h3>
+            <p>Model Context Protocol work connecting AI systems to external tools, structured context, and automation flows.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/MCP" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="apps">
+            <span class="project-type">React</span>
+            <h3>STRANGERS</h3>
+            <p>React application with deployed front end, structured state, API-backed workflows, and polished product interactions.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/Strangers" target="_blank" rel="noreferrer">Source</a>
+              <a href="https://strangers-react.vercel.app/" target="_blank" rel="noreferrer">Demo</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="apps">
+            <span class="project-type">Hiring Platform</span>
+            <h3>HireLoop</h3>
+            <p>Recruiting product work with application workflows, structured data, and full-stack implementation patterns.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/hireloop" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="apps">
+            <span class="project-type">iOS</span>
+            <h3>Pitch Perfect</h3>
+            <p>iOS app demonstrating audio capture, transformation, Swift app structure, and mobile interaction fundamentals.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/Pitch_Perfect" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="apps">
+            <span class="project-type">Android</span>
+            <h3>TicTacToe Game</h3>
+            <p>Android mobile game project with interactive gameplay logic, state transitions, and app lifecycle practice.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/TicTacToe-Game" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="systems">
+            <span class="project-type">Kubernetes</span>
+            <h3>Voting App</h3>
+            <p>Kubernetes deployment project showing container orchestration, service composition, and platform operations.</p>
+            <div class="project-links">
+              <a href="https://github.com/devthedevil/Kubernetes-K8" target="_blank" rel="noreferrer">Source</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="research" class="section research-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Research + Signal</p>
+          <h2>Published work and the systems references behind the engineering frame.</h2>
+        </div>
+        <div class="research-grid">
+          <article class="research-card reveal">
+            <span>IEEE</span>
+            <h3>A Comparative Study of Movie Recommendation Systems</h3>
+            <p>Feature engineering and improved error-function research published at INCOFT 2021.</p>
+            <div class="project-links">
+              <a href="https://ieeexplore.ieee.org/document/10094480" target="_blank" rel="noreferrer">Paper</a>
+              <a href="https://github.com/devthedevil/Comparative-Study-of-Movie-Recommendation-System/blob/main/Netflix_Movie.ipynb" target="_blank" rel="noreferrer">Source</a>
+              <a href="https://drive.google.com/file/d/1rayr6Cht6quyLUJOXWOAcBi_rxQp2Ol0/view" target="_blank" rel="noreferrer">Certificate</a>
+            </div>
+          </article>
+          <article class="research-card reveal">
+            <span>Reference Lens</span>
+            <h3>How I think about core trading systems</h3>
+            <p>Good core infrastructure makes fast paths boring: explicit memory, predictable concurrency, binary protocol ownership, measurable runtime behavior, and clean production guardrails.</p>
+            <div class="reference-tags">
+              <a href="https://www.jumptrading.com/" target="_blank" rel="noreferrer">Jump Trading</a>
+              <a href="https://www.fixtrading.org/standards/sbe-online/" target="_blank" rel="noreferrer">SBE</a>
+              <a href="https://www.cmegroup.com/market-data.html" target="_blank" rel="noreferrer">CME Market Data</a>
+              <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" target="_blank" rel="noreferrer">C++ Guidelines</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Let us talk about the engine layer between market data and decisions.</h2>
+            <p>
+              Chicago, IL | Open to core C++, low-latency systems, performance engineering, market data, and trading infrastructure work.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:devkumar.dklv@gmail.com">devkumar.dklv@gmail.com</a>
+            <a href="tel:+13125328223">+1-312-532-8223</a>
+            <a href="https://github.com/devthedevil" target="_blank" rel="noreferrer">github.com/devthedevil</a>
+            <a href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">leetcode.com/u/dev_kumar_dklv</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
